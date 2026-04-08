@@ -48,6 +48,8 @@ class CountryAdapter(private val countries: List<Country>) :
             intent.putExtra("COUNTRY_CAPITAL", country.capital?.firstOrNull() ?: "N/A")
             intent.putExtra("COUNTRY_CURRENCY", currencyInfo)
             intent.putExtra("COUNTRY_FLAG", country.flags.png)
+            intent.putExtra("COUNTRY_POPULATION", country.population)
+            intent.putExtra("COUNTRY_REGION", country.region)
 
             holder.itemView.context.startActivity(intent)
         }

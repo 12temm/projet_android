@@ -12,4 +12,10 @@
     <string name="parametres">Paramètres</string>
     <string name="langue">Langue</string>
     <string name="details">Détails</string>
+    <string name="capitale">Capitale : %1$s</string>
+    <string name="aucune_info">Aucune info</string>
+    <string name="nom_inconnu">Nom inconnu</string>
+    <string name="monnaie">Monnaie : %1$s</string>
+    <string name="population">Population : %1$s</string>
+    <string name="r_gion">Région : %1$s</string>
 </resources>

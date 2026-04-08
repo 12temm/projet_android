@@ -4,6 +4,6 @@ import retrofit2.Call
 import retrofit2.http.GET
 
 interface CountryApi {
-    @GET("v3.1/all?fields=name,capital,currencies,flags")
+    @GET("v3.1/all?fields=name,capital,region,currencies,population,flags")
     fun getAllCountries(): Call<List<Country>>
 }

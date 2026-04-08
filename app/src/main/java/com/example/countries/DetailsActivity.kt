@@ -53,26 +53,38 @@ class DetailsActivity : AppCompatActivity() {
             true
         }
 
-        val nameTextView = findViewById<android.widget.TextView>(R.id.detail_name)
-        val capitalTextView = findViewById<android.widget.TextView>(R.id.detail_capital)
+        val nameTextView = findViewById<TextView>(R.id.detail_name)
+        val regionTextView = findViewById<TextView>(R.id.detail_region)
+        val capitalTextView = findViewById<TextView>(R.id.detail_capital)
         val flagImageView = findViewById<android.widget.ImageView>(R.id.detail_flag)
         val currencyTextView = findViewById<TextView>(R.id.detail_currency)
+        val populationTextView= findViewById<TextView>(R.id.detail_population)
+
 
         val name = intent.getStringExtra("COUNTRY_NAME")
         val capital = intent.getStringExtra("COUNTRY_CAPITAL")
+        val region = intent.getStringExtra("COUNTRY_REGION")
         val currency = intent.getStringExtra("COUNTRY_CURRENCY")
         val flagUrl = intent.getStringExtra("COUNTRY_FLAG")
+        val popul = intent.getLongExtra("COUNTRY_POPULATION", 0)
 
-        nameTextView.text = name ?: "Nom inconnu"
-        capitalTextView.text = "Capitale : ${capital ?: "N/A"}"
 
-        currencyTextView.text = "Monnaie : $currency"
+
+        nameTextView.text = name ?: getString(R.string.nom_inconnu)
+        capitalTextView.text = getString(R.string.capitale, capital ?: getString(R.string.aucune_info))
+        regionTextView.text = getString(R.string.r_gion, region ?: getString(R.string.aucune_info))
+        currencyTextView.text = getString(R.string.monnaie, currency)
 
         flagImageView.load(flagUrl) {
             crossfade(true)
             placeholder(R.drawable.baseline_home_24)
         }
 
-
+        if (popul > 0) {
+            val formatPopulation = java.text.NumberFormat.getInstance().format(popul)
+            populationTextView.text = getString(R.string.population, formatPopulation)
+        } else {
+            populationTextView.text = getString(R.string.population, getString(R.string.aucune_info))
+        }
     }
 }
