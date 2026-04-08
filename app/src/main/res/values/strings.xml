@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Countries</string>
+    <string name="accueil">Accueil</string>
+    <string name="menu_accueil">Accueil</string>
+    <string name="menu_visite">Pays visités</string>
+    <string name="menu_parametre">Paramètres</string>
+    <string name="countries">Countries</string>
+    <string name="navigation_drawer_open">Ouvrir le menu</string>
+    <string name="navigation_drawer_close">Fermer le menu</string>
+    <string name="loupe">Loupe</string>
+    <string name="d_tails">Détails</string>
+    <string name="parametres">Paramètres</string>
+    <string name="langue">Langue</string>
+    <string name="details">Détails</string>
+</resources>

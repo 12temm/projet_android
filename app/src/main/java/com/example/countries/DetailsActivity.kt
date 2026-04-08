@@ -1,0 +1,78 @@
+package com.example.countries
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.navigation.NavigationView
+import coil.load
+
+class DetailsActivity : AppCompatActivity() {
+    private lateinit var drawerLayout: DrawerLayout
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_details)
+
+        val toolbar: MaterialToolbar = findViewById(R.id.my_top_toolbar_details)
+        drawerLayout = findViewById(R.id.my_drawer_layout_details)
+
+        val toggle = ActionBarDrawerToggle(
+            this, drawerLayout, toolbar,
+            R.string.navigation_drawer_open,
+            R.string.navigation_drawer_close
+        )
+        drawerLayout.addDrawerListener(toggle)
+        toggle.syncState()
+
+
+        val navView: NavigationView = findViewById(R.id.my_navigation_view_details)
+
+        navView.setNavigationItemSelectedListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.nav_home -> {
+                    finish()
+                }
+
+                R.id.nav_visite -> {
+                    val intent = Intent(this, VisitedActivity::class.java)
+                    startActivity(intent)
+                }
+
+                R.id.nav_parametre -> {
+                    val intent = Intent(this, SettingsActivity::class.java)
+                    startActivity(intent)
+                }
+            }
+            true
+        }
+
+        val nameTextView = findViewById<android.widget.TextView>(R.id.detail_name)
+        val capitalTextView = findViewById<android.widget.TextView>(R.id.detail_capital)
+        val flagImageView = findViewById<android.widget.ImageView>(R.id.detail_flag)
+        val currencyTextView = findViewById<TextView>(R.id.detail_currency)
+
+        val name = intent.getStringExtra("COUNTRY_NAME")
+        val capital = intent.getStringExtra("COUNTRY_CAPITAL")
+        val currency = intent.getStringExtra("COUNTRY_CURRENCY")
+        val flagUrl = intent.getStringExtra("COUNTRY_FLAG")
+
+        nameTextView.text = name ?: "Nom inconnu"
+        capitalTextView.text = "Capitale : ${capital ?: "N/A"}"
+
+        currencyTextView.text = "Monnaie : $currency"
+
+        flagImageView.load(flagUrl) {
+            crossfade(true)
+            placeholder(R.drawable.baseline_home_24)
+        }
+
+
+    }
+}

@@ -1,0 +1,19 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/baseline_home_24"
+            android:title="@string/menu_accueil"
+            />
+        <item
+            android:id="@+id/nav_visite"
+            android:icon="@drawable/outline_cards_star_24"
+            android:title="@string/menu_visite"
+            />
+        <item
+            android:id="@+id/nav_parametre"
+            android:icon="@drawable/outline_build_24"
+            android:title="@string/menu_parametre"
+            />
+    </group>
+</menu>
