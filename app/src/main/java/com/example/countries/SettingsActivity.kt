@@ -17,6 +17,8 @@ import com.google.android.material.navigation.NavigationView
 class SettingsActivity : AppCompatActivity() {
     private lateinit var drawerLayout: DrawerLayout
     override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPref = getSharedPreferences("prefs_langue", MODE_PRIVATE)
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_settings)
@@ -52,14 +54,23 @@ class SettingsActivity : AppCompatActivity() {
         }
         val textField = findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.menu_langue)
         val items = listOf("Français", "Anglais")
-        val adapter = ArrayAdapter(this, R.layout.list_item, items)
-        (textField.editText as? AutoCompleteTextView)?.setAdapter(adapter)
+        val autoComplete = (textField.editText as? AutoCompleteTextView)
 
-        (textField.editText as? AutoCompleteTextView)?.setOnItemClickListener { _, _, position, _ ->
-            val langueSelectionnee = items[position]
-            // faire ici le changement de langue
-            android.widget.Toast.makeText(this, "Langue choisie : $langueSelectionnee", android.widget.Toast.LENGTH_SHORT).show()
+        autoComplete?.setAdapter(ArrayAdapter(this, R.layout.list_item, items))
+
+        val savedLang = sharedPref.getString("langue_choisie", "fra")
+        autoComplete?.setText(if (savedLang == "fra") "Français" else "Anglais", false)
+
+        autoComplete?.setOnItemClickListener { _, _, position, _ ->
+            val selection = items[position]
+            val codeAndroid = if (selection == "Français") "fr" else "en"
+            val codePourAdapter = if (selection == "Français") "fra" else "eng"
+
+            val sharedPref = getSharedPreferences("prefs_langue", MODE_PRIVATE)
+            sharedPref.edit().putString("langue_choisie", codePourAdapter).apply()
+
+            val appLocale = androidx.core.os.LocaleListCompat.forLanguageTags(codeAndroid)
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(appLocale)
         }
-
     }
 }

@@ -1,4 +1,5 @@
 import android.content.Intent
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,14 +13,36 @@ import coil.load
 import com.example.countries.DetailsActivity
 import kotlin.jvm.java
 
-class CountryAdapter(private val countries: List<Country>) :
+class CountryAdapter(private var countries: List<Country>, private val langue: String) :
     RecyclerView.Adapter<CountryAdapter.ViewHolder>() {
 
+    private var countriesFull: List<Country> = countries
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val nameTextView: TextView = view.findViewById(R.id.country_name)
         val flagImageView: ImageView = view.findViewById(R.id.country_flag)
-
         val boutonDetails: Button = view.findViewById(R.id.bouton_details)
+        val btnVisited: ImageView = view.findViewById(R.id.btn_visited)
+    }
+
+    fun filter(text: String) {
+        if (text.isEmpty()) {
+            countries = countriesFull
+        } else {
+            val filteredList = mutableListOf<Country>()
+            for (country in countriesFull) {
+                val name = if (langue == "fra") {
+                    country.translations?.get("fra")?.common ?: country.name.common
+                } else {
+                    country.name.common
+                }
+
+                if (name.lowercase().contains(text.lowercase())) {
+                    filteredList.add(country)
+                }
+            }
+            countries = filteredList
+        }
+        notifyDataSetChanged()
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -30,7 +53,17 @@ class CountryAdapter(private val countries: List<Country>) :
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val country = countries[position]
-        holder.nameTextView.text = country.name.common
+
+        val context = holder.itemView.context
+        val sharedPref = context.getSharedPreferences("prefs_visites", android.content.Context.MODE_PRIVATE)
+
+        val nomAafficher = if (langue == "fra") {
+            country.translations?.get("fra")?.common ?: country.name.common
+        } else {
+            country.name.common
+        }
+
+        holder.nameTextView.text = nomAafficher
 
         holder.flagImageView.load(country.flags.png){
             crossfade(true)
@@ -44,14 +77,37 @@ class CountryAdapter(private val countries: List<Country>) :
                 "${it.name} (${it.symbol})"
             } ?: "N/A"
 
-            intent.putExtra("COUNTRY_NAME", country.name.common)
+            val languagesString = country.languages?.values?.joinToString(", ") ?: "N/A"
+
+            intent.putExtra("COUNTRY_NAME", nomAafficher)
             intent.putExtra("COUNTRY_CAPITAL", country.capital?.firstOrNull() ?: "N/A")
             intent.putExtra("COUNTRY_CURRENCY", currencyInfo)
             intent.putExtra("COUNTRY_FLAG", country.flags.png)
             intent.putExtra("COUNTRY_POPULATION", country.population)
             intent.putExtra("COUNTRY_REGION", country.region)
+            intent.putExtra("COUNTRY_LANGUAGES", languagesString)
 
             holder.itemView.context.startActivity(intent)
+        }
+        val isVisited = sharedPref.getBoolean(country.name.common, false)
+
+        if (isVisited) {
+            holder.btnVisited.setColorFilter(android.graphics.Color.BLUE)
+        } else {
+            holder.btnVisited.setColorFilter(android.graphics.Color.GRAY)
+        }
+
+        holder.btnVisited.setOnClickListener {
+            val currentState = sharedPref.getBoolean(country.name.common, false)
+            val newState = !currentState
+
+            sharedPref.edit().putBoolean(country.name.common, newState).apply()
+
+            if (newState) {
+                holder.btnVisited.setColorFilter(Color.BLUE)
+            } else {
+                holder.btnVisited.setColorFilter(Color.GRAY)
+            }
         }
     }
 

@@ -30,6 +30,16 @@
             android:layout_marginStart="16dp"
             android:textSize="18sp"
             android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/btn_visited"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/outline_plane_contrails_24"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_gravity="center_vertical" />
 
         <Button
             android:id="@+id/bouton_details"
@@ -41,4 +51,5 @@
 
         </Button>
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

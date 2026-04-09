@@ -95,7 +95,16 @@
         app:layout_constraintTop_toBottomOf="@id/detail_currency"
         app:layout_constraintStart_toStartOf="parent">
 
-    </TextView>
+        </TextView>
+        <TextView
+            android:id="@+id/detail_languages"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="16dp"
+            app:layout_constraintTop_toBottomOf="@id/detail_population"
+            app:layout_constraintStart_toStartOf="parent"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <com.google.android.material.navigation.NavigationView

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Countries</string>
+    <string name="accueil">Home</string>
+    <string name="menu_accueil">Home</string>
+    <string name="menu_visite">Visited Countries</string>
+    <string name="menu_parametre">Settings</string>
+    <string name="countries">Countries</string>
+    <string name="navigation_drawer_open">Open menu</string>
+    <string name="navigation_drawer_close">Close menu</string>
+    <string name="loupe">Search</string>
+    <string name="d_tails">Details</string>
+    <string name="parametres">Settings</string>
+    <string name="langue">Language</string>
+    <string name="details">Details</string>
+    <string name="capitale">Capital: %1$s</string>
+    <string name="aucune_info">No info</string>
+    <string name="nom_inconnu">Unknown name</string>
+    <string name="monnaie">Currency: %1$s</string>
+    <string name="population">Population: %1$s</string>
+    <string name="r_gion">Region: %1$s</string>
+    <string name="langues_officielles">Official languages: %1$s</string>
+    <string name="langue_modifi_e">Language changed: %1$s</string>
+    <string name="rechercher_un_pays">Search a country...</string>
+    <string name="pays_visit_s">Visited country</string>
+    <string name="aucun_pays_visit_pour_le_moment">No countries visited yet.</string>
+</resources>

@@ -18,4 +18,9 @@
     <string name="monnaie">Monnaie : %1$s</string>
     <string name="population">Population : %1$s</string>
     <string name="r_gion">Région : %1$s</string>
+    <string name="langues_officielles">Langues officielles : %1$s</string>
+    <string name="langue_modifi_e">Langue modifiée : %1$s</string>
+    <string name="rechercher_un_pays">Rechercher un pays...</string>
+    <string name="pays_visit_s">Pays visités</string>
+    <string name="aucun_pays_visit_pour_le_moment">Aucun pays visité pour le moment.</string>
 </resources>

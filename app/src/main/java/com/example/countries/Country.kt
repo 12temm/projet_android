@@ -3,10 +3,12 @@ data class Country(
     val name: CountryName,
     val capital: List<String>?,
     val flags: CountryFlags,
+    val translations: Map<String, Translation>?,
     val population: Long,
     val region: String,
     val currencies: Map<String, Currency>?,
-    val coatOfArms: CountryFlags
+    val languages: Map<String, String>?,
+    var isVisited: Boolean = false
 )
 
 data class CountryName(
@@ -19,4 +21,8 @@ data class CountryFlags(
 
 data class Currency(
     val name: String, val symbol: String
+)
+data class Translation(
+    val common: String,
+    val official: String
 )

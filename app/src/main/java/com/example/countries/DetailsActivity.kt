@@ -58,7 +58,8 @@ class DetailsActivity : AppCompatActivity() {
         val capitalTextView = findViewById<TextView>(R.id.detail_capital)
         val flagImageView = findViewById<android.widget.ImageView>(R.id.detail_flag)
         val currencyTextView = findViewById<TextView>(R.id.detail_currency)
-        val populationTextView= findViewById<TextView>(R.id.detail_population)
+        val populationTextView = findViewById<TextView>(R.id.detail_population)
+        val languagesTextView = findViewById<TextView>(R.id.detail_languages)
 
 
         val name = intent.getStringExtra("COUNTRY_NAME")
@@ -67,6 +68,7 @@ class DetailsActivity : AppCompatActivity() {
         val currency = intent.getStringExtra("COUNTRY_CURRENCY")
         val flagUrl = intent.getStringExtra("COUNTRY_FLAG")
         val popul = intent.getLongExtra("COUNTRY_POPULATION", 0)
+        val language = intent.getStringExtra("COUNTRY_LANGUAGES")
 
 
 
@@ -86,5 +88,7 @@ class DetailsActivity : AppCompatActivity() {
         } else {
             populationTextView.text = getString(R.string.population, getString(R.string.aucune_info))
         }
+
+        languagesTextView.text = getString(R.string.langues_officielles, language ?: getString(R.string.aucune_info))
     }
 }
