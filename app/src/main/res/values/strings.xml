@@ -23,4 +23,5 @@
     <string name="rechercher_un_pays">Rechercher un pays...</string>
     <string name="pays_visit_s">Pays visités</string>
     <string name="aucun_pays_visit_pour_le_moment">Aucun pays visité pour le moment.</string>
+    <string name="voir_sur_la_carte">Voir sur la carte</string>
 </resources>

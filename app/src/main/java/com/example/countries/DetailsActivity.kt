@@ -1,7 +1,10 @@
 package com.example.countries
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -93,5 +96,36 @@ class DetailsActivity : AppCompatActivity() {
         }
 
         languagesTextView.text = getString(R.string.langues_officielles, language ?: getString(R.string.aucune_info))
+
+        val latlng = intent.getDoubleArrayExtra("COUNTRY_LATLNG")
+        val btnMap = findViewById<Button>(R.id.btn_open_map)
+
+        if (latlng != null && latlng.size == 2) {
+            btnMap.visibility = View.VISIBLE
+            btnMap.setOnClickListener {
+
+            }
+        } else {
+            btnMap.visibility = View.GONE
+        }
+
+        btnMap.setOnClickListener {
+            if (latlng != null && latlng.size == 2) {
+                val latitude = latlng[0]
+                val longitude = latlng[1]
+
+                val gmmIntentUri = android.net.Uri.parse("geo:$latitude,$longitude?q=${Uri.encode(name)}")
+
+                val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri)
+                mapIntent.setPackage("com.google.android.apps.maps")
+
+                if (mapIntent.resolveActivity(packageManager) != null) {
+                    startActivity(mapIntent)
+                } else {
+                    val mapIntentFallback = Intent(Intent.ACTION_VIEW, gmmIntentUri)
+                    startActivity(mapIntentFallback)
+                }
+            }
+        }
     }
 }

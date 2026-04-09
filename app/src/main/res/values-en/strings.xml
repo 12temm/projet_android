@@ -24,4 +24,5 @@
     <string name="rechercher_un_pays">Search a country...</string>
     <string name="pays_visit_s">Visited country</string>
     <string name="aucun_pays_visit_pour_le_moment">No countries visited yet.</string>
+    <string name="voir_sur_la_carte">Check on the map</string>
 </resources>

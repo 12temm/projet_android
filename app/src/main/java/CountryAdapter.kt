@@ -86,7 +86,7 @@ class CountryAdapter(private var countries: List<Country>, private val langue: S
             intent.putExtra("COUNTRY_POPULATION", country.population)
             intent.putExtra("COUNTRY_REGION", country.region)
             intent.putExtra("COUNTRY_LANGUAGES", languagesString)
-
+            intent.putExtra("COUNTRY_LATLNG", country.latlng?.toDoubleArray() ?: doubleArrayOf())
             holder.itemView.context.startActivity(intent)
         }
         val isVisited = sharedPref.getBoolean(country.name.common, false)

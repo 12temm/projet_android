@@ -8,7 +8,8 @@ data class Country(
     val region: String,
     val currencies: Map<String, Currency>?,
     val languages: Map<String, String>?,
-    var isVisited: Boolean = false
+    var isVisited: Boolean = false,
+    val latlng: List<Double> = emptyList()
 )
 
 data class CountryName(
